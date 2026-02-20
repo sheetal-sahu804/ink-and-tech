@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getPublishedPosts } from '../../lib/content';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Blog | Ink & Tech"
+  description="Essays and practical notes on print culture, learning, and thoughtful living."
+>
+  <header class="reading-width">
+    <h1 class="font-serif text-5xl tracking-tight">Journal</h1>
+    <p class="mt-4 text-[var(--color-muted)]">Practical writing from our editorial desk and author teams.</p>
+  </header>
+
+  <section class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {posts.map((post) => <BlogCard post={post} />)}
+  </section>
+</BaseLayout>

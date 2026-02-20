@@ -1,0 +1,32 @@
+---
+import Badge from './Badge.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  book: CollectionEntry<'books'>;
+}
+
+const { book } = Astro.props;
+const statusTone = book.data.status === 'available' ? 'accent' : 'warning';
+---
+
+<article
+  class="paper-card rounded-xl p-4"
+  data-book-card
+  data-title={book.data.title.toLowerCase()}
+  data-edition={book.data.editionSlug}
+  data-status={book.data.status}
+  data-audience={book.data.audience.toLowerCase()}
+>
+  <div class="mb-4 flex aspect-[3/4] items-center justify-center rounded-md border border-[var(--color-line)] bg-[var(--color-paper-strong)]">
+    <span class="font-serif text-sm text-[var(--color-muted)]">Cover Preview</span>
+  </div>
+  <h3 class="font-serif text-xl leading-tight">
+    <a class="focusable" href={`/books/${book.slug}`}>{book.data.title}</a>
+  </h3>
+  <p class="mt-2 text-sm text-[var(--color-muted)]">{book.data.tagline}</p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <Badge tone={statusTone}>{book.data.status === 'available' ? 'Available' : 'Coming Soon'}</Badge>
+    <Badge>{book.data.editionSlug}</Badge>
+  </div>
+</article>

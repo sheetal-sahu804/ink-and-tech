@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditionCard from '../../components/EditionCard.astro';
+import { getSortedEditions } from '../../lib/content';
+
+const editions = await getSortedEditions();
+---
+
+<BaseLayout
+  title="Editions | Ink & Tech"
+  description="Explore all Ink & Tech publishing editions by age, curiosity, and learning goals."
+>
+  <header class="reading-width">
+    <h1 class="font-serif text-5xl tracking-tight">Editions</h1>
+    <p class="mt-4 text-[var(--color-muted)]">Each edition is a focused shelf built for a stage of life and style of learning.</p>
+  </header>
+
+  <section class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {editions.map((edition) => <EditionCard edition={edition} />)}
+  </section>
+</BaseLayout>

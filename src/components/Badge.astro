@@ -1,0 +1,15 @@
+---
+interface Props {
+  children: string;
+  tone?: 'neutral' | 'accent' | 'warning';
+}
+
+const { children, tone = 'neutral' } = Astro.props;
+const toneClass = {
+  neutral: 'bg-[var(--color-paper-strong)] text-[var(--color-muted)] border-[var(--color-line)]',
+  accent: 'bg-[#e3ecdf] text-[#2d442c] border-[#c4d4bf]',
+  warning: 'bg-[#f2e3cf] text-[#7a4a23] border-[#dfc09e]'
+}[tone];
+---
+
+<span class={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs ${toneClass}`}>{children}</span>

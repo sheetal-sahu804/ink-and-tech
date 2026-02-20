@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditionCard from '../components/EditionCard.astro';
+import BookCard from '../components/BookCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { getPublishedPosts, getSortedEditions } from '../lib/content';
+
+const editions = (await getSortedEditions()).slice(0, 6);
+const books = (await getCollection('books'))
+  .filter((book) => book.data.featured)
+  .sort((a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime())
+  .slice(0, 3);
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<BaseLayout
+  title="Ink & Tech | Books for thoughtful living"
+  description="Ink & Tech publishes books and print resources for thoughtful, screen-light living across life stages."
+>
+  <section class="fade-up reading-width py-8">
+    <p class="text-sm uppercase tracking-[0.12em] text-[var(--color-muted)]">Independent Publishing House</p>
+    <h1 class="mt-4 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
+      Ink &amp; Tech — Books for thoughtful living (offline).
+    </h1>
+    <p class="mt-5 text-lg text-[var(--color-muted)]">
+      Quietly designed books, puzzles, and practical learning tools that help families and curious minds read deeply, build habits, and think clearly.
+    </p>
+  </section>
+
+  <section class="mt-14">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-serif text-3xl tracking-tight">Editions</h2>
+      <a href="/editions" class="focusable text-sm text-[var(--color-muted)] hover:text-[var(--color-accent)]">View all</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {editions.map((edition) => <EditionCard edition={edition} />)}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-serif text-3xl tracking-tight">Featured Books</h2>
+      <a href="/books" class="focusable text-sm text-[var(--color-muted)] hover:text-[var(--color-accent)]">Browse catalog</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {books.map((book) => <BookCard book={book} />)}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="font-serif text-3xl tracking-tight">Latest from the Journal</h2>
+      <a href="/blog" class="focusable text-sm text-[var(--color-muted)] hover:text-[var(--color-accent)]">Read all posts</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-3">
+      {posts.map((post) => <BlogCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="mt-14 reading-width rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper-strong)] p-8">
+    <h2 class="font-serif text-3xl tracking-tight">Manifesto</h2>
+    <p class="mt-4 text-[var(--color-muted)]">
+      We believe the best ideas deserve quiet pages, not frantic feeds. We design books that invite reflection, playful learning, and conversations across generations.
+      We publish for real homes, real classrooms, and real attention spans.
+    </p>
+  </section>
+
+  <div class="mt-14">
+    <CtaSection
+      title="Join our print-first newsletter"
+      body="Get release announcements, chapter samples, and monthly printable drops."
+      href="/newsletter"
+      ctaLabel="Subscribe"
+    />
+  </div>
+</BaseLayout>

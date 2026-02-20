@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookCard from '../../components/BookCard.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+export async function getStaticPaths() {
+  const editions = await getCollection('editions');
+  return editions.map((edition) => ({
+    params: { slug: edition.slug },
+    props: { edition }
+  }));
+}
+
+const { edition } = Astro.props;
+const books = (await getCollection('books'))
+  .filter((book) => book.data.editionSlug === edition.slug)
+  .sort((a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime());
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((post) => post.data.editionSlug === edition.slug)
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+---
+
+<BaseLayout
+  title={`${edition.data.title} | Ink & Tech Editions`}
+  description={edition.data.description}
+  canonicalPath={`/editions/${edition.slug}`}
+>
+  <header class="reading-width">
+    <p class="text-sm uppercase tracking-[0.12em] text-[var(--color-muted)]">Edition</p>
+    <h1 class="mt-2 font-serif text-5xl tracking-tight">{edition.data.title}</h1>
+    <p class="mt-4 text-[var(--color-muted)]">{edition.data.description}</p>
+    <p class="mt-2 text-sm text-[var(--color-muted)]">Audience: {edition.data.audience} | Language: {edition.data.language}</p>
+  </header>
+
+  <section class="mt-10">
+    <h2 class="font-serif text-3xl tracking-tight">Books in this edition</h2>
+    {books.length ? (
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {books.map((book) => <BookCard book={book} />)}
+      </div>
+    ) : (
+      <p class="mt-4 text-[var(--color-muted)]">New titles are in preparation for this edition.</p>
+    )}
+  </section>
+
+  <section class="mt-14">
+    <h2 class="font-serif text-3xl tracking-tight">Related journal posts</h2>
+    {posts.length ? (
+      <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <BlogCard post={post} />)}
+      </div>
+    ) : (
+      <p class="mt-4 text-[var(--color-muted)]">No related posts yet.</p>
+    )}
+  </section>
+</BaseLayout>

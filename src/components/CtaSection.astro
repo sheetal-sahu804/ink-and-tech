@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  body: string;
+  href: string;
+  ctaLabel: string;
+}
+
+const { title, body, href, ctaLabel } = Astro.props;
+---
+
+<section class="paper-card rounded-2xl p-8 text-center">
+  <h2 class="font-serif text-3xl tracking-tight">{title}</h2>
+  <p class="mx-auto mt-3 max-w-xl text-[var(--color-muted)]">{body}</p>
+  <a href={href} class="focusable mt-6 inline-flex rounded-md border border-[var(--color-charcoal)] px-5 py-2 text-sm hover:bg-[var(--color-charcoal)] hover:text-[var(--color-paper)]">
+    {ctaLabel}
+  </a>
+</section>

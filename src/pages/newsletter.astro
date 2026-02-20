@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Newsletter | Ink & Tech"
+  description="Subscribe to Ink & Tech for release news, printable drops, and editorial notes."
+>
+  <section class="mx-auto reading-width">
+    <h1 class="font-serif text-5xl tracking-tight">Newsletter</h1>
+    <p class="mt-4 text-[var(--color-muted)]">A monthly letter with new releases, essays, and printables.</p>
+
+    <form class="paper-card mt-8 space-y-4 rounded-xl p-6" action="https://example.com/subscribe" method="post">
+      <label class="block text-sm">
+        <span class="mb-1 block text-[var(--color-muted)]">Name</span>
+        <input class="focusable w-full rounded-md border border-[var(--color-line)] bg-transparent px-3 py-2" type="text" name="name" required />
+      </label>
+      <label class="block text-sm">
+        <span class="mb-1 block text-[var(--color-muted)]">Email</span>
+        <input class="focusable w-full rounded-md border border-[var(--color-line)] bg-transparent px-3 py-2" type="email" name="email" required />
+      </label>
+      <button class="focusable rounded-md border border-[var(--color-charcoal)] px-4 py-2 text-sm hover:bg-[var(--color-charcoal)] hover:text-[var(--color-paper)]" type="submit">
+        Subscribe
+      </button>
+    </form>
+  </section>
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import CtaSection from '../../components/CtaSection.astro';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({
+    params: { slug: book.slug },
+    props: { book }
+  }));
+}
+
+const { book } = Astro.props;
+---
+
+<BaseLayout
+  title={`${book.data.title} | Ink & Tech`}
+  description={book.data.description}
+  canonicalPath={`/books/${book.slug}`}
+>
+  <article class="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div class="paper-card flex aspect-[3/4] items-center justify-center rounded-xl border border-[var(--color-line)] bg-[var(--color-paper-strong)]">
+      <span class="font-serif text-[var(--color-muted)]">Cover Placeholder</span>
+    </div>
+
+    <div class="space-y-6">
+      <header>
+        <p class="text-sm uppercase tracking-[0.12em] text-[var(--color-muted)]">{book.data.editionSlug}</p>
+        <h1 class="mt-2 font-serif text-5xl tracking-tight">{book.data.title}</h1>
+        <p class="mt-3 text-lg text-[var(--color-muted)]">{book.data.tagline}</p>
+      </header>
+
+      <div class="flex flex-wrap gap-2">
+        <Badge tone={book.data.status === 'available' ? 'accent' : 'warning'}>
+          {book.data.status === 'available' ? 'Available' : 'Coming Soon'}
+        </Badge>
+        <Badge>{book.data.audience}</Badge>
+        <Badge>{book.data.language}</Badge>
+      </div>
+
+      <p class="reading-width text-[var(--color-muted)]">{book.data.description}</p>
+
+      <section>
+        <h2 class="font-serif text-2xl tracking-tight">Who it is for</h2>
+        <p class="mt-2 text-[var(--color-muted)]">Designed for {book.data.audience} readers in {book.data.language}.</p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl tracking-tight">Outcomes</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+          {book.data.outcomes.map((outcome) => <li>{outcome}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl tracking-tight">Formats</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {book.data.formats.map((format) => <Badge>{format}</Badge>)}
+        </div>
+      </section>
+
+      {book.data.samplePdfUrl && (
+        <p>
+          <a class="focusable underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]" href={book.data.samplePdfUrl}>
+            Read a sample PDF
+          </a>
+        </p>
+      )}
+
+      {book.data.buyLinks?.length ? (
+        <section>
+          <h2 class="font-serif text-2xl tracking-tight">Buy links</h2>
+          <div class="mt-3 flex flex-wrap gap-3">
+            {book.data.buyLinks.map((link) => (
+              <a class="focusable rounded-md border border-[var(--color-line)] px-4 py-2 text-sm hover:bg-[var(--color-paper-strong)]" href={link.url}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  </article>
+
+  {
+    book.data.status === 'coming-soon' && (
+      <div class="mt-14">
+        <CtaSection
+          title="Notify me when this book launches"
+          body="Join the newsletter and we will share the release date and preview pages."
+          href="/newsletter"
+          ctaLabel="Notify me"
+        />
+      </div>
+    )
+  }
+</BaseLayout>

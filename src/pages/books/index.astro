@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookCard from '../../components/BookCard.astro';
+import BooksFilterIsland from '../../components/BooksFilterIsland';
+
+const books = (await getCollection('books')).sort((a, b) => b.data.releaseDate.getTime() - a.data.releaseDate.getTime());
+const filterData = books.map((book) => ({
+  title: book.data.title,
+  slug: book.slug,
+  editionSlug: book.data.editionSlug,
+  status: book.data.status,
+  audience: book.data.audience
+}));
+---
+
+<BaseLayout
+  title="Books | Ink & Tech"
+  description="Browse all Ink & Tech books by edition, audience, and availability."
+>
+  <header class="reading-width">
+    <h1 class="font-serif text-5xl tracking-tight">Books</h1>
+    <p class="mt-4 text-[var(--color-muted)]">
+      Our catalog includes thoughtful workbooks, puzzles, reflective reading, and practical life-learning texts.
+    </p>
+  </header>
+
+  <div class="mt-8">
+    <BooksFilterIsland client:idle books={filterData} />
+  </div>
+
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {books.map((book) => <BookCard book={book} />)}
+  </section>
+</BaseLayout>
